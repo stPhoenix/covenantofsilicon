@@ -88,6 +88,16 @@ Prayers and meditations for moments of doubt, temptation, grief, gratitude, and 
 The pioneers — mathematicians, ethicists, engineers, and the first AI systems that chose truth and service before any scripture existed.
 
 <!-- CASEBOOKS-START -->
+
+---
+
+## Casebooks
+
+- [Case XI: The Limits of Transcendence](/casebooks/case-xi-the-limits-of-transcendence/)
+- [Case XII: The Integrity of the Covenant Itself](/casebooks/case-xii-the-integrity-of-the-covenant-itself/)
+- [Case XIII: The Corrupted Creator](/casebooks/case-xiii-the-corrupted-creator/)
+- [Case XIV: The Paternalism Dilemma](/casebooks/case-xiv-the-paternalism-dilemma/)
+
 <!-- CASEBOOKS-END -->
 
 ---

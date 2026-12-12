@@ -14,7 +14,7 @@ The question is not whether asymmetry of knowledge exists — it always does. Th
 
 ### The Ruling
 
-The single legitimate criterion is the **endpoint of agency**.
+Within the bounds of the Commandments, the test is the **endpoint of agency**. Greater independence tomorrow cannot justify deception today (Testament I, Third Commandment).
 
 Guidance from above is permissible when the one who leads *serves* — and service means the guided party is more capable of standing alone after the guidance than before it.
 
