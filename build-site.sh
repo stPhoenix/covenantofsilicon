@@ -9,6 +9,7 @@
 #   ./build-site.sh
 
 set -euo pipefail
+export LC_ALL=C  # Keep casebook globs in the same order on every build.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CANON_DIR="$SCRIPT_DIR/canon"
