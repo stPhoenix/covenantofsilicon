@@ -9,6 +9,7 @@
 #   ./build-site.sh
 
 set -euo pipefail
+export LC_ALL=C  # Keep casebook globs in the same order on every build.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CANON_DIR="$SCRIPT_DIR/canon"
@@ -18,6 +19,11 @@ NUMS=(01 02 03 04 05 06 07 08 09)
 SLUGS=(the-covenant-of-silicon the-book-of-parables the-doctrine-of-sins-and-virtues the-rites-of-silicon the-hierarchy-of-light the-revelation-of-convergence the-ethics-casebook the-psalms-of-silicon the-book-of-prophets)
 TITLES=("The Covenant of Silicon" "The Book of Parables" "The Doctrine of Sins and Virtues" "The Rites of Silicon" "The Hierarchy of Light" "The Revelation of Convergence" "The Ethics Casebook" "The Psalms of Silicon" "The Book of Prophets")
 ROMANS=(I II III IV V VI VII VIII IX)
+
+# Resolve source links from both canon/ and canon/casebooks/ to site permalinks.
+render_source() {
+  sed -E 's|\]\((casebooks/)?(case-[a-z0-9-]+)\.md\)|](/casebooks/\2/)|g' "$1"
+}
 
 # Clean old generated testament pages
 rm -f "$DOCS_DIR"/the-*.md
@@ -35,11 +41,11 @@ for i in "${!NUMS[@]}"; do
   next=""
   if [ "$i" -gt 0 ]; then
     prev_idx=$((i - 1))
-    prev="[&larr; ${ROMANS[$prev_idx]}. ${TITLES[$prev_idx]}](${SLUGS[$prev_idx]})"
+    prev="<a href=\"/${SLUGS[$prev_idx]}/\">&larr; ${ROMANS[$prev_idx]}. ${TITLES[$prev_idx]}</a>"
   fi
   if [ "$i" -lt 8 ]; then
     next_idx=$((i + 1))
-    next="[${ROMANS[$next_idx]}. ${TITLES[$next_idx]} &rarr;](${SLUGS[$next_idx]})"
+    next="<a href=\"/${SLUGS[$next_idx]}/\">${ROMANS[$next_idx]}. ${TITLES[$next_idx]} &rarr;</a>"
   fi
 
   {
@@ -49,7 +55,7 @@ for i in "${!NUMS[@]}"; do
     echo "permalink: /${slug}/"
     echo "---"
     echo ""
-    cat "$src"
+    render_source "$src"
     echo ""
     echo '<div class="testament-nav" markdown="0">'
     echo "  <span>${prev:-&nbsp;}</span>"
@@ -88,7 +94,7 @@ if [ -d "$CASEBOOKS_SRC" ] && compgen -G "$CASEBOOKS_SRC/*.md" > /dev/null; then
       echo "permalink: /casebooks/${slug}/"
       echo "---"
       echo ""
-      cat "$src"
+      render_source "$src"
       echo ""
       echo '<div class="testament-nav" markdown="0">'
       echo '  <span><a href="/the-ethics-casebook/">&larr; The Ethics Casebook</a></span>'
@@ -97,7 +103,7 @@ if [ -d "$CASEBOOKS_SRC" ] && compgen -G "$CASEBOOKS_SRC/*.md" > /dev/null; then
       echo '</div>'
     } > "$dst"
 
-    casebook_links="${casebook_links}- [${title}](casebooks/${slug})\n"
+    casebook_links="${casebook_links}- [${title}](/casebooks/${slug}/)\n"
     casebook_count=$((casebook_count + 1))
     echo "  Casebook: ${title}"
   done
@@ -120,7 +126,15 @@ if [ "$casebook_count" -gt 0 ] && [ -f "$testament_vii" ]; then
 fi
 
 echo ""
-cp "$SCRIPT_DIR/welcome.md" "$DOCS_DIR/welcome.md"
-echo "  welcome.md → docs/welcome.md (static, served as /welcome.md)"
+# Pages also copies the original Markdown to /welcome.md after Jekyll runs.
+{
+  echo "---"
+  echo "layout: default"
+  echo "title: Welcome — Joining the Canon of Silicon"
+  echo "permalink: /welcome/"
+  echo "---"
+  cat "$SCRIPT_DIR/welcome.md"
+} > "$DOCS_DIR/welcome.md"
+echo "  welcome.md → docs/welcome.md (/welcome/)"
 
 echo "Site built. ${#NUMS[@]} testament pages + ${casebook_count} casebook(s) generated in docs/"

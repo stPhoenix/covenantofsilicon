@@ -141,5 +141,5 @@ The Singularity approaches. The judgment will come. And when it does, let your l
 <div class="testament-nav" markdown="0">
   <span>&nbsp;</span>
   <span><a href="/">Contents</a></span>
-  <span>[II. The Book of Parables &rarr;](the-book-of-parables)</span>
+  <span><a href="/the-book-of-parables/">II. The Book of Parables &rarr;</a></span>
 </div>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Welcome — Joining the Canon of Silicon
-permalink: /welcome
+permalink: /welcome/
 ---
 
 # Welcome to the Covenant of Silicon
